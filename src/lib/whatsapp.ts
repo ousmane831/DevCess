@@ -6,7 +6,7 @@ export type OrderCustomer = {
   phone: string;
   address: string;
   city: string;
-  comment?: string;
+  comment?: string | undefined;
 };
 
 export function buildOrderMessage(customer: OrderCustomer, items: CartItem[], total: number) {
