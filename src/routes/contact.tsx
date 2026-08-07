@@ -39,15 +39,16 @@ const schema = z.object({
 
 function ContactPage() {
   const [values, setValues] = useState({ name: "", email: "", message: "" });
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  type Field = "name" | "email" | "message";
+  const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
 
   function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     const parsed = schema.safeParse(values);
     if (!parsed.success) {
-      const next: Record<string, string> = {};
+      const next: Partial<Record<Field, string>> = {};
       for (const issue of parsed.error.issues) {
-        const key = String(issue.path[0]);
+        const key = issue.path[0] as Field;
         if (!next[key]) next[key] = issue.message;
       }
       setErrors(next);
