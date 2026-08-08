@@ -29,8 +29,8 @@ export const Route = createFileRoute("/produits")({
 
 const FILTERS = [
   { key: "all", label: "Tous" },
-  { key: "available", label: "Disponible" },
-  { key: "unavailable", label: "Indisponible" },
+  { key: "Parfums", label: "Parfums" },
+  { key: "Accessoires", label: "Accessoires" },
 ] as const;
 
 type FilterKey = (typeof FILTERS)[number]["key"];
@@ -42,10 +42,7 @@ function ProductsPage() {
   const products = useMemo(() => {
     const term = query.trim().toLowerCase();
     return PRODUCTS.filter((product) => {
-      const matchFilter =
-        filter === "all" ||
-        (filter === "available" && product.available) ||
-        (filter === "unavailable" && !product.available);
+      const matchFilter = filter === "all" || product.category === filter;
       const matchQuery =
         !term ||
         product.name.toLowerCase().includes(term) ||
