@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Headset, ShieldCheck, Sparkles, Truck } from "lucide-react";
 import logo from "@/assets/devcess-logo.png";
+import heroBanner from "@/assets/hero-banner.jpg";
 import { ProductCard } from "@/components/ProductCard";
 import { SITE } from "@/config/site";
 import { PRODUCTS } from "@/data/products";
@@ -39,29 +39,6 @@ export const Route = createFileRoute("/")({
   }),
   component: HomePage,
 });
-
-const ADVANTAGES = [
-  {
-    icon: Truck,
-    title: "Livraison rapide",
-    text: "Vos commandes préparées et expédiées dans les meilleurs délais.",
-  },
-  {
-    icon: Sparkles,
-    title: "Produits de qualité",
-    text: "Une sélection rigoureuse d'articles testés et approuvés.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Paiement sécurisé",
-    text: "Réglez en toute confiance, à la livraison ou par mobile money.",
-  },
-  {
-    icon: Headset,
-    title: "Support client",
-    text: "Une équipe disponible sur WhatsApp pour vous accompagner.",
-  },
-];
 
 function HomePage() {
   const featured = PRODUCTS.filter((product) => product.available).slice(0, 3);
