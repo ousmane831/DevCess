@@ -69,41 +69,33 @@ function HomePage() {
   return (
     <div>
       <section className="bg-hero border-b border-border">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-6 px-4 py-20 text-center">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-2">
+          <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
+            <img
+              src={logo}
+              alt="Logo Devcess"
+              width={480}
+              height={120}
+              className="h-16 w-auto sm:h-24"
+            />
+            <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+              Bienvenue chez <span className="text-gradient-brand">Devcess</span>
+            </h1>
+            <p className="max-w-xl text-lg text-muted-foreground">{SITE.tagline}</p>
+            <Button asChild size="lg" className="bg-gradient-brand shadow-elevated">
+              <Link to="/produits">Voir les produits</Link>
+            </Button>
+          </div>
           <img
-            src={logo}
-            alt="Logo Devcess"
-            width={480}
-            height={120}
-            className="h-20 w-auto sm:h-28"
+            src={heroBanner}
+            alt="Parfums et accessoires Devcess"
+            width={1600}
+            height={912}
+            className="w-full rounded-2xl border border-border object-cover shadow-elevated"
           />
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
-            Bienvenue chez <span className="text-gradient-brand">Devcess</span>
-          </h1>
-          <p className="max-w-xl text-lg text-muted-foreground">{SITE.tagline}</p>
-          <Button asChild size="lg" className="bg-gradient-brand shadow-elevated">
-            <Link to="/produits">Voir les produits</Link>
-          </Button>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-6xl px-4 py-16">
-        <h2 className="text-center text-2xl font-bold text-foreground">Pourquoi Devcess ?</h2>
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {ADVANTAGES.map(({ icon: Icon, title, text }) => (
-            <div
-              key={title}
-              className="card-lift rounded-xl border border-border bg-card p-6 shadow-soft"
-            >
-              <span className="inline-flex size-11 items-center justify-center rounded-lg bg-secondary text-primary">
-                <Icon className="size-5" />
-              </span>
-              <h3 className="mt-4 font-semibold text-foreground">{title}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
 
       <section className="mx-auto w-full max-w-6xl px-4 pb-8">
         <div className="flex items-end justify-between gap-4">
