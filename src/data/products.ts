@@ -4,6 +4,8 @@ import backpack from "@/assets/product-backpack.jpg";
 import speaker from "@/assets/product-speaker.jpg";
 import charger from "@/assets/product-charger.jpg";
 import sunglasses from "@/assets/product-sunglasses.jpg";
+import parfumAmbre from "@/assets/product-parfum-ambre.jpg";
+import parfumBleu from "@/assets/product-parfum-bleu.jpg";
 
 export type Product = {
   id: string;
@@ -23,7 +25,7 @@ export const PRODUCTS: Product[] = [
     description: "Son immersif, réduction de bruit et 24h d'autonomie avec le boîtier.",
     image: earbuds,
     available: true,
-    category: "Audio",
+    category: "Accessoires",
   },
   {
     id: "montre-connectee",
@@ -41,7 +43,7 @@ export const PRODUCTS: Product[] = [
     description: "Compartiment ordinateur 15\", tissu déperlant et port USB.",
     image: backpack,
     available: true,
-    category: "Bagagerie",
+    category: "Accessoires",
   },
   {
     id: "enceinte-bluetooth",
@@ -50,7 +52,7 @@ export const PRODUCTS: Product[] = [
     description: "Basses puissantes, étanche IPX7 et 12h de lecture continue.",
     image: speaker,
     available: false,
-    category: "Audio",
+    category: "Accessoires",
   },
   {
     id: "batterie-externe",
@@ -59,7 +61,7 @@ export const PRODUCTS: Product[] = [
     description: "Charge rapide 22.5W, double sortie USB-C pour tous vos appareils.",
     image: charger,
     available: true,
-    category: "Énergie",
+    category: "Accessoires",
   },
   {
     id: "lunettes-soleil",
@@ -68,6 +70,24 @@ export const PRODUCTS: Product[] = [
     description: "Verres polarisés anti-UV et monture légère en acétate.",
     image: sunglasses,
     available: false,
-    category: "Mode",
+    category: "Accessoires",
+  },
+  {
+    id: "parfum-ambre",
+    name: "Parfum Ambre Précieux",
+    price: 35000,
+    description: "Eau de parfum boisée et ambrée, tenue longue durée de 12h.",
+    image: parfumAmbre,
+    available: true,
+    category: "Parfums",
+  },
+  {
+    id: "parfum-bleu",
+    name: "Parfum Bleu Intense",
+    price: 28000,
+    description: "Fragrance fraîche et élégante aux notes marines et agrumes.",
+    image: parfumBleu,
+    available: true,
+    category: "Parfums",
   },
 ];
