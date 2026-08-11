@@ -5,7 +5,7 @@ import { SITE } from "@/config/site";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-border bg-secondary/40">
+    <footer className="bg-secondary/40">
       <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <img
