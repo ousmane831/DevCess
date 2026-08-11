@@ -63,7 +63,7 @@ function HomePage() {
             Boutique en ligne · Livraison rapide
           </p>
           <h1 className="text-5xl font-extrabold leading-tight text-primary-foreground md:text-7xl">
-            Bienvenue chez <span className="text-gradient-brand italic">Devcees</span>
+            Bienvenue chez <span className="italic text-accent">Devcees</span>
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-primary-foreground/85">
             {SITE.tagline} Commandez en quelques clics et recevez votre colis directement chez vous.
