@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logo from "@/assets/devcess-logo.png";
-import heroBanner from "@/assets/hero-banner.jpg";
+import heroShopping from "@/assets/hero-shopping.jpg";
 import { SITE } from "@/config/site";
 import { Button } from "@/components/ui/button";
+import { ProductCard } from "@/components/ProductCard";
+import { PRODUCTS } from "@/data/products";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,39 +39,74 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const FEATURED = PRODUCTS.slice(0, 3);
+
 function HomePage() {
   return (
-    <section className="bg-hero flex min-h-[calc(100vh-4rem)] items-center border-b border-border">
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-4 py-20 lg:grid-cols-2 lg:py-28">
-        <div className="flex flex-col items-center gap-6 text-center lg:items-start lg:text-left">
-          <img
-            src={logo}
-            alt="Logo Devcees"
-            width={480}
-            height={120}
-            className="h-20 w-auto sm:h-28"
-          />
-          <h1 className="text-5xl font-extrabold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
-            Bienvenue chez{" "}
-            <span className="text-gradient-brand">Devcees</span>
-          </h1>
-          <p className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
-            {SITE.tagline}
+    <>
+      {/* HERO */}
+      <section
+        id="home"
+        className="relative flex min-h-[calc(100vh-4rem)] items-center justify-center overflow-hidden"
+      >
+        <img
+          src={heroShopping}
+          alt="Sac de shopping Devcess entouré de produits high-tech et parfum"
+          width={1920}
+          height={1280}
+          className="absolute inset-0 size-full object-cover"
+        />
+        <div className="bg-hero-overlay absolute inset-0" />
+
+        <div className="relative z-10 mx-auto max-w-4xl px-6 py-24 text-center">
+          <p className="mb-6 text-xs uppercase tracking-[0.4em] text-primary-foreground/70">
+            Boutique en ligne · Livraison rapide
           </p>
-          <Button asChild size="lg" className="bg-gradient-brand shadow-elevated">
-            <Link to="/produits">Voir nos produits</Link>
+          <h1 className="text-5xl font-extrabold leading-tight text-primary-foreground md:text-7xl">
+            Bienvenue chez <span className="italic text-accent">Devcees</span>
+          </h1>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-primary-foreground/85">
+            {SITE.tagline} Commandez en quelques clics et recevez votre colis directement chez vous.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <Button asChild size="lg" className="bg-gradient-brand rounded-full shadow-elevated">
+              <Link to="/produits">Voir nos produits</Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="rounded-full border-primary-foreground/40 bg-transparent text-primary-foreground backdrop-blur-sm hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            >
+              <Link to="/contact">Nous contacter</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUITS PHARES */}
+      <section className="mx-auto w-full max-w-6xl px-4 py-16">
+        <header className="text-center">
+          <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            Nos produits phares
+          </h2>
+          <p className="mt-3 text-muted-foreground">
+            Une sélection de nos articles les plus appréciés.
+          </p>
+        </header>
+
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {FEATURED.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+
+        <div className="mt-10 text-center">
+          <Button asChild size="lg" variant="outline" className="rounded-full">
+            <Link to="/produits">Voir tous les produits</Link>
           </Button>
         </div>
-        <div className="relative">
-          <img
-            src={heroBanner}
-            alt="Présentation des produits Devcees"
-            width={1600}
-            height={912}
-            className="w-full rounded-2xl border border-border object-cover shadow-elevated"
-          />
-        </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
