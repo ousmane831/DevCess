@@ -25,7 +25,7 @@ export const PRODUCTS: Product[] = [
     description: "Son immersif, réduction de bruit et 24h d'autonomie avec le boîtier.",
     image: earbuds,
     available: true,
-    category: "Accessoires",
+    category: "Game",
   },
   {
     id: "montre-connectee",

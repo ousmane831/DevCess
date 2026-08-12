@@ -3,9 +3,9 @@ export const SITE = {
   name: "Devcess",
   tagline: "Découvrez nos meilleurs produits au meilleur prix.",
   // Numéro WhatsApp au format international, sans "+" ni espaces.
-  whatsappNumber: "22900000000",
-  email: "contact@devcess.com",
-  address: "Cotonou, Bénin",
+  whatsappNumber: "221784866142",
+  email: "devcees@gmail.com",
+  address: "Sénégal, Dakar",
   currency: "FCFA",
   socials: {
     facebook: "https://facebook.com",

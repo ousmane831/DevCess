@@ -31,6 +31,7 @@ const FILTERS = [
   { key: "all", label: "Tous" },
   { key: "Parfums", label: "Parfums" },
   { key: "Accessoires", label: "Accessoires" },
+  { key: "Game", label: "Game" },
 ] as const;
 
 type FilterKey = (typeof FILTERS)[number]["key"];
