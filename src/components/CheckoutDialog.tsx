@@ -95,7 +95,7 @@ export function CheckoutDialog({
               value={values.fullName}
               maxLength={100}
               onChange={(e) => update("fullName")(e.target.value)}
-              placeholder="Ex : Awa Koffi"
+              placeholder="Ex : Mbagnick dev"
             />
             {errors.fullName && <p className="text-xs text-destructive">{errors.fullName}</p>}
           </div>
@@ -108,7 +108,7 @@ export function CheckoutDialog({
               value={values.phone}
               maxLength={20}
               onChange={(e) => update("phone")(e.target.value)}
-              placeholder="Ex : +229 01 23 45 67"
+              placeholder="Ex : 78 486 61 42"
             />
             {errors.phone && <p className="text-xs text-destructive">{errors.phone}</p>}
           </div>
@@ -120,7 +120,7 @@ export function CheckoutDialog({
               value={values.address}
               maxLength={200}
               onChange={(e) => update("address")(e.target.value)}
-              placeholder="Quartier, rue, repère…"
+              placeholder="Gandiaye"
             />
             {errors.address && <p className="text-xs text-destructive">{errors.address}</p>}
           </div>
@@ -132,7 +132,7 @@ export function CheckoutDialog({
               value={values.city}
               maxLength={80}
               onChange={(e) => update("city")(e.target.value)}
-              placeholder="Ex : Cotonou"
+              placeholder="Ex : Kaolack"
             />
             {errors.city && <p className="text-xs text-destructive">{errors.city}</p>}
           </div>
